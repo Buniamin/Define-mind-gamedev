@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490" width="1160" height="490" role="img" aria-labelledby="t d">
+<title id="t">Work sequence for opening GATE-01</title>
+<desc id="d">Two posts are built independently from baseline R1. Once both are accepted, the team assembles, imports and independently checks the result. Send defects to the owner and repeat affected work.</desc>
+<defs>
+<marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#34566e"/></marker>
+<style>text{font:17px Arial,sans-serif;fill:#17344b}.b{font-weight:bold;font-size:20px}.w{fill:white}.cap{font-weight:bold;letter-spacing:1px;font-size:15px}.path{fill:none;stroke:#34566e;stroke-width:2;marker-end:url(#end)}</style>
+</defs>
+<rect width="1160" height="490" fill="#f5f8fb" rx="16"/>
+<text x="34" y="47" class="b" style="font-size:26px">From work order to acceptance</text>
+<text x="1125" y="46" text-anchor="end" class="cap">GATE–01   /   R1</text>
+<g text-anchor="middle">
+<text x="115" y="97" class="cap">ASSIGN</text>
+<text x="337" y="97" class="cap">PARALLEL WORK</text>
+<text x="565" y="97" class="cap">ASSEMBLE</text>
+<text x="788" y="97" class="cap">ENGINE</text>
+<text x="1023" y="97" class="cap">REVIEW</text>
+<rect x="26" y="181" width="178" height="104" rx="10" fill="#17344b"/>
+<text x="115" y="213" class="w b">Baseline R1</text><text x="115" y="239" class="w">100 mm margin</text><text x="115" y="263" class="w">10 mm reserve</text>
+<rect x="248" y="119" width="178" height="96" rx="10" fill="#237d86"/>
+<text x="337" y="150" class="w b">W · West</text><text x="337" y="175" class="w">up to 45 mm</text><text x="337" y="198" class="w">own source file</text>
+<rect x="248" y="251" width="178" height="96" rx="10" fill="#ae581f"/>
+<text x="337" y="282" class="w b">E · East</text><text x="337" y="307" class="w">up to 45 mm</text><text x="337" y="330" class="w">own source file</text>
+<g fill="#e0e9ee" stroke="#9bb4c6"><rect x="475" y="181" width="180" height="104" rx="10"/><rect x="698" y="181" width="180" height="104" rx="10"/></g>
+<text x="565" y="213" class="b">M · Blender</text><text x="565" y="239">both deliveries</text><text x="565" y="263">scene and FBX</text>
+<text x="788" y="213" class="b">U · Unity</text><text x="788" y="239">import</text><text x="788" y="263">and colliders</text>
+<rect x="921" y="181" width="204" height="104" rx="10" fill="#17344b"/>
+<text x="1023" y="213" class="w b">Q · Reviewer</text><text x="1023" y="239" class="w">measure and test</text><text x="1023" y="263" class="w">read only</text>
+</g>
+<g class="path"><path d="M204 233H226V167H244"/><path d="M204 233H226V299H244"/><path d="M426 167H451V222H471"/><path d="M426 299H451V244H471"/><path d="M655 233H694"/><path d="M878 233H917"/>
+<path d="M1023 285V386H115V289" stroke-dasharray="7 5"/></g>
+<text x="579" y="429" text-anchor="middle" class="b">Send defects to the owner and issue a new input revision</text>
+<text x="579" y="458" text-anchor="middle">Repeat the affected checks. Keep accepted files unchanged.</text>
+</svg>

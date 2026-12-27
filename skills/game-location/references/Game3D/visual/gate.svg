@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 790" width="1160" height="790" role="img" aria-labelledby="title desc">
+<title id="title">GATE-01 · R1 · Opening check</title>
+<desc id="desc">Plan on the left and center section on the right. The opening is 2.10 m wide and 2.40 m high. Each side may use 45 mm of the margin.</desc>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dbe3eb" stroke-width="1"/></pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#17344b"/></marker>
+  <style>text{fill:#17344b;font:18px Arial,sans-serif}.bold{font-weight:700}.cap{font:bold 15px Arial,sans-serif;letter-spacing:2px}.small{font:15px Arial,sans-serif}.white{fill:white;font-weight:bold}.dim{stroke:#17344b;stroke-width:1.5;marker-start:url(#arrow);marker-end:url(#arrow)}.axis{stroke:#17344b;stroke-dasharray:7 5;stroke-width:1.4}.west{fill:#237d86}.east{fill:#ae581f}</style>
+</defs>
+<rect width="1160" height="790" rx="14" fill="#f5f8fb"/>
+<rect width="1160" height="76" fill="#17344b"/>
+<text x="42" y="47" class="white" style="font-size:27px">GATE–01   /   Opening check</text>
+<text x="1115" y="45" text-anchor="end" class="white">R1     ·     Design dimensions in meters</text>
+<text x="40" y="113" class="cap">01   PLAN  ·  Z = 1.20</text>
+<text x="620" y="113" class="cap">02   SECTION A–A  ·  Y = 0</text>
+<rect x="90" y="135" width="400" height="500" fill="#e4ebf0"/>
+<rect x="90" y="135" width="400" height="500" fill="url(#grid)"/>
+<path d="M290 605V517M290 479V357M290 312V167" class="axis" marker-end="url(#arrow)"/>
+<text x="306" y="181" class="bold">+Y</text><text x="306" y="606">Entry</text>
+<path d="M90 435H490" class="axis"/>
+<rect x="90" y="395" width="95" height="80" class="west"/><rect x="395" y="395" width="95" height="80" class="east"/>
+<rect x="185" y="405" width="210" height="60" fill="#bdeddd" stroke="#197363" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="137" y="441" text-anchor="middle" class="white">West</text><text x="442" y="441" text-anchor="middle" class="white">East</text>
+<text x="290" y="441" text-anchor="middle">0.60</text>
+<path d="M35 435H90M490 435H545" class="axis"/><text x="42" y="424" class="bold">A</text><text x="526" y="424" class="bold">A</text>
+<path d="M185 395V338M395 395V338" stroke="#47627b"/>
+<path d="M186 350H394" class="dim"/><text x="290" y="337" text-anchor="middle" class="bold">2.10</text>
+<text x="290" y="507" text-anchor="middle" class="small">Test strip  ±0.30 from centerline</text>
+<path d="M115 589H205" stroke="#17344b" stroke-width="2" marker-end="url(#arrow)"/><text x="218" y="595">+X</text>
+<rect x="655" y="135" width="400" height="500" fill="url(#grid)"/>
+<rect x="655" y="285" width="400" height="30" fill="#91a6b7"/><text x="855" y="306" text-anchor="middle" class="bold">Lintel</text>
+<rect x="655" y="555" width="400" height="20" fill="#526979"/>
+<rect x="655" y="315" width="95" height="240" class="west"/><rect x="960" y="315" width="95" height="240" class="east"/>
+<rect x="755" y="335" width="200" height="220" fill="#bdeddd" stroke="#197363" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="855" y="416" text-anchor="middle">Minimum</text><text x="855" y="445" text-anchor="middle" class="bold">2.00 × 2.20</text>
+<path d="M750 285V224M960 285V224M1055 315H1112M1055 555H1112" stroke="#47627b"/>
+<path d="M751 236H959" class="dim"/><path d="M1098 316V554" class="dim"/>
+<text x="855" y="222" class="bold" text-anchor="middle">2.10</text>
+<text transform="translate(1084 435) rotate(-90)" text-anchor="middle" class="bold">2.40</text>
+<text x="855" y="602" text-anchor="middle">Floor  ·  Z = 0.00</text>
+<path d="M655 256V165" stroke="#17344b" stroke-width="2" marker-end="url(#arrow)"/><text x="669" y="178">+Z</text>
+<path d="M40 660H1120" stroke="#b4c5d4"/>
+<text x="40" y="697" class="cap">WIDTH MARGIN   /   100 mm</text>
+<rect x="40" y="716" width="270" height="40" class="west"/><rect x="310" y="716" width="60" height="40" fill="#c8d6df"/><rect x="370" y="716" width="270" height="40" class="east"/>
+<text x="175" y="742" class="white" text-anchor="middle">West   45</text><text x="340" y="742" text-anchor="middle" class="bold">10</text><text x="505" y="742" class="white" text-anchor="middle">East   45</text>
+<text x="680" y="730">The interface owner retains 10 mm.</text>
+<text x="680" y="755" class="bold">60 mm on each side → 1.98 m</text>
+</svg>
