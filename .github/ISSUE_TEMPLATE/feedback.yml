@@ -1,0 +1,34 @@
+name: "Share feedback"
+description: "Tell us about one thing you tried, even if it worked."
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One sentence is enough. This issue will be public. Please omit personal information, credentials and private project files. For private feedback, email [shapeofquant@gmail.com](mailto:shapeofquant@gmail.com).
+  - type: textarea
+    id: experience
+    attributes:
+      label: "What did you try, and how did it go?"
+      description: "What worked, what got in the way, or what would you change?"
+      placeholder: "I changed the interact key in the demo. It worked in the lesson, but I had trouble finding Apply."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Which part did you try?"
+      multiple: true
+      options:
+        - "Getting started or installation"
+        - "game-location"
+        - "game-music"
+        - "game-sound"
+        - "game-ui or Tower of Silence"
+        - "Several skills together"
+        - "Something else"
+  - type: input
+    id: setup
+    attributes:
+      label: "Tools and versions, if relevant"
+      placeholder: "For example, Codex with Blender 5.3 on macOS"
