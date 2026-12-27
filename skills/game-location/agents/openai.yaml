@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Location"
+  short_description: "Block out a player route and check the space"
+  default_prompt: "Use $game-location to plan a small hall and show me how a player would find the exit before we add detail."
