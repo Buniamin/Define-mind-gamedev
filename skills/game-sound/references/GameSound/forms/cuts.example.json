@@ -1,0 +1,6 @@
+{
+  "cuts": [
+    {"file":"keeper_take01.wav", "start_ms":400, "end_ms":1830, "overlap_ms":0},
+    {"file":"keeper_take02.wav", "start_ms":1650, "end_ms":3010, "overlap_ms":40}
+  ]
+}
