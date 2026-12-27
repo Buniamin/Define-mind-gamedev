@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Music"
+  short_description: "Plan an original score and test the mix"
+  default_prompt: "Use $game-music to compare two ways the music could enter the hall without covering the warning."
