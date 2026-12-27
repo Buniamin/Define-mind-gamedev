@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Sound"
+  short_description: "Direct human voices and edit game sound effects"
+  default_prompt: "Use $game-sound to help me record the Keeper on my phone and compare two takes while preserving the originals."
