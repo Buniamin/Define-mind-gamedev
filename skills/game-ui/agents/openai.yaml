@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI"
+  short_description: "Test menus, controls, saves and the return to play"
+  default_prompt: "Use $game-ui to show how I can try a new key before playing and still use it when I return tomorrow."
