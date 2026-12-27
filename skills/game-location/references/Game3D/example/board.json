@@ -1,0 +1,18 @@
+{
+  "base": "R1",
+  "interface": "GATE-01",
+  "capacity": {"opening_mm": 100, "triangles": 3000},
+  "reserve": {"opening_mm": 10, "triangles": 300},
+  "jobs": [
+    {"id":"W", "owner":"geo-west", "base":"R1", "state":"ready", "after":[],
+     "writes":["parts/West.blend"], "claims":["GATE-01/West"], "cost":{"opening_mm":45,"triangles":950}},
+    {"id":"E", "owner":"geo-east", "base":"R1", "state":"ready", "after":[],
+     "writes":["parts/East.blend"], "claims":["GATE-01/East"], "cost":{"opening_mm":45,"triangles":950}},
+    {"id":"M", "owner":"integrator", "base":"R1", "state":"ready", "after":["W","E"],
+     "writes":["assembly/Gate.blend","exchange/Gate.fbx"], "claims":["assembly"], "cost":{}},
+    {"id":"U", "owner":"engine", "base":"R1", "state":"ready", "after":["M"],
+     "writes":["Assets/Gate.unity","Assets/Gate.unity.meta"], "claims":["physics"], "cost":{}},
+    {"id":"Q", "owner":"receiver", "base":"R1", "state":"ready", "after":["U"],
+     "writes":[], "claims":[], "cost":{}, "review":true}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "GATE-01", "revision": "R1", "unit": "m",
+  "min_width": 2.0, "min_height": 2.2, "coordinate_tolerance": 0.001,
+  "depth": [-0.3, 0.3],
+  "boxes": {
+    "Floor": [[-2,-2,-0.2],[2,3,0]],
+    "West": [[-2,-0.4,0],[-1.05,0.4,2.4]],
+    "East": [[1.05,-0.4,0],[2,0.4,2.4]],
+    "Lintel": [[-2,-0.4,2.4],[2,0.4,2.7]]
+  },
+  "inward_limit": {"West": 0.045, "East": 0.045}
+}
