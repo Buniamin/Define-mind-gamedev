@@ -16,10 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     env:
       PYTHONUTF8: '1'
-    steps:
+    steps: &platform_steps
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -47,6 +47,14 @@ jobs:
           node build.cjs --check
           node build.cjs --write
           node build.cjs --check
+
+  # macOS remains an independent check; scarce runners cannot block Pages.
+  macos:
+    name: Checks (macos-latest)
+    runs-on: macos-latest
+    env:
+      PYTHONUTF8: '1'
+    steps: *platform_steps
 
   demo:
     name: Package checked demo
