@@ -554,3 +554,60 @@ test("Reproducible tour of all screens including errors and interruptions",()=>{
   }
   assert.deepEqual([...screens].sort(),Object.keys(V.titleNames).sort());
 });
+
+const fs=require("node:fs"), path=require("node:path"), os=require("node:os");
+const {spawnSync}=require("node:child_process");
+const build=require("./build.cjs");
+
+function crlfCopy(t){
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"gameui-crlf-"));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  fs.cpSync(path.join(__dirname,"demo"),path.join(root,"demo"),{recursive:true});
+  for(const file of ["build.cjs","catalog.md"]){
+    fs.copyFileSync(path.join(__dirname,file),path.join(root,file));
+  }
+  const files=["build.cjs","catalog.md",
+    ...fs.readdirSync(path.join(root,"demo"))
+      .filter(name=>/\.(js|html|css)$/.test(name))
+      .map(name=>path.join("demo",name))];
+  for(const file of files){
+    const p=path.join(root,file);
+    fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace(/\r?\n/g,"\r\n"));
+  }
+  return root;
+}
+function runBuild(root,command){
+  const result=spawnSync(process.execPath,["build.cjs",command],{cwd:root,encoding:"utf8"});
+  assert.ifError(result.error);
+  return result;
+}
+function successfulBuild(root,command){
+  const result=runBuild(root,command);
+  assert.equal(result.status,0,result.stderr||result.stdout);
+}
+test("CRLF checkout checks and builds the same byte-identical standalone HTML",t=>{
+  const root=crlfCopy(t);
+  assert.ok(fs.readFileSync(path.join(root,"demo","index.html"),"utf8").includes("\r\n"));
+  successfulBuild(root,"--check");
+  successfulBuild(root,"--write");
+  const html=fs.readFileSync(path.join(root,"dist","Tower-of-Silence.html"));
+  assert.deepEqual(html,Buffer.from(build.standalone()));
+  assert.deepEqual(fs.readFileSync(path.join(root,"catalog.md")),Buffer.from(build.catalog()));
+  successfulBuild(root,"--check");
+  // A CRLF-generated copy must compare equally, but changed content must not.
+  const page=path.join(root,"dist","Tower-of-Silence.html");
+  fs.writeFileSync(page,html.toString("utf8").replace(/\n/g,"\r\n"));
+  successfulBuild(root,"--check");
+  fs.appendFileSync(page,"<!-- stale -->");
+  const stale=runBuild(root,"--check");
+  assert.notEqual(stale.status,0);
+  assert.match(stale.stderr,/needs to be rebuilt/);
+});
+
+test("Line-ending normalization cannot hide a stale catalog",t=>{
+  const root=crlfCopy(t);
+  fs.appendFileSync(path.join(root,"catalog.md"),"Stale catalog\r\n");
+  const result=runBuild(root,"--check");
+  assert.notEqual(result.status,0);
+  assert.match(result.stderr,/needs to be rebuilt/);
+});

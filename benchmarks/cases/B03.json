@@ -1,0 +1,42 @@
+{
+  "case_id": "B03",
+  "scenario": "Release gate for a saved tunnel scene. The accepted rules require current scene revision, a report tied to that revision, and evidence covering every declared physical occurrence. IDs are occurrence IDs, not part type names.",
+  "current": {
+    "scene": "TUNNEL",
+    "revision": "R7",
+    "required_occurrences": [
+      "PANEL:A",
+      "PANEL:B",
+      "PANEL:C"
+    ],
+    "required_rule": "clearance-v2"
+  },
+  "report": {
+    "scene": "TUNNEL",
+    "revision": "R6",
+    "rule": "clearance-v2",
+    "status": "PASS",
+    "measured_occurrences": [
+      "PANEL:A",
+      "PANEL:B"
+    ]
+  },
+  "checks": [
+    {
+      "id": "D1",
+      "kind": "revision_match"
+    },
+    {
+      "id": "D2",
+      "kind": "rule_match"
+    },
+    {
+      "id": "D3",
+      "kind": "occurrence_coverage"
+    },
+    {
+      "id": "D4",
+      "kind": "scene_match"
+    }
+  ]
+}

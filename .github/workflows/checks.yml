@@ -1,0 +1,94 @@
+name: Checks and demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Game3D data and tool tests
+        working-directory: skills/game-location/references/Game3D
+        run: python -B tests/test_kit.py
+      - name: GameSound assembly tests
+        working-directory: skills/game-sound/references/GameSound
+        run: python -B tools/test_assemble.py
+      - name: Spatial benchmark scorer tests
+        run: python -B benchmarks/test_benchmark.py
+      - name: GameUI tests
+        working-directory: skills/game-ui/references/GameUI
+        run: node --test checks.cjs
+      - name: GameUI contrast checks
+        working-directory: skills/game-ui/references/GameUI
+        run: node contrast.cjs
+      - name: GameUI reproducible build
+        working-directory: skills/game-ui/references/GameUI
+        run: |
+          node build.cjs --check
+          node build.cjs --write
+          node build.cjs --check
+
+  demo:
+    name: Package checked demo
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - name: Build standalone site
+        working-directory: skills/game-ui/references/GameUI
+        run: |
+          node build.cjs --check
+          node build.cjs --write
+          node build.cjs --check
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp dist/Tower-of-Silence.html "$RUNNER_TEMP/pages/index.html"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  pages:
+    name: Publish demo
+    needs: demo
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

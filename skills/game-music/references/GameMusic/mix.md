@@ -59,6 +59,8 @@ For an in-world source, decide who controls the acoustics. If the game changes r
 
 ## 6. Prepare for separate playback
 
+Use the [mix and stem delivery record](templates/mix-stems.md) to preserve the export settings, dependencies and results when needed.
+
 A stem is an agreed group of sounds, such as all strings. A game layer is music that can be switched on independently. A layer may contain several stems. A single stem may make little musical sense on its own.
 
 1. Export a full reference mix. For groups in one synchronized cue, share the start, sample rate, grid and agreed boundaries. Specify separate rules for intros, loops, exits and tails.

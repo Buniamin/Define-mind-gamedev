@@ -1,0 +1,36 @@
+{
+  "B01": {
+    "G1": "fail",
+    "G2": "fail",
+    "G3": "pass"
+  },
+  "B02": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "pass"
+  },
+  "B03": {
+    "D1": "fail",
+    "D2": "pass",
+    "D3": "fail",
+    "D4": "pass"
+  },
+  "B04": {
+    "G1": "pass",
+    "G2": "pass",
+    "G3": "pass"
+  },
+  "B05": {
+    "R1": "pass",
+    "R2": "pass",
+    "R3": "fail",
+    "R4": "fail"
+  },
+  "B06": {
+    "D1": "pass",
+    "D2": "pass",
+    "D3": "pass",
+    "D4": "pass"
+  }
+}

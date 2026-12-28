@@ -32,7 +32,7 @@ body::before, body::after {
   pointer-events: none;
   z-index: -1;
 }
-body.art::before { background: url("belfry.png") 66% 45% / cover no-repeat; }
+body.art::before { background: url("belfry.webp") 66% 45% / cover no-repeat; }
 body::after {
   background: linear-gradient(90deg, #03101ac9 0, #06142380 29%, transparent 61%),
               linear-gradient(0deg, #020b15c7, transparent 26%);
@@ -262,7 +262,7 @@ kbd {
   background-color: #192d40;
   border: 1px solid var(--rule);
 }
-.art .sampleImage { background: #182738 url("belfry.png") 73% center / cover; }
+.art .sampleImage { background: #182738 url("belfry.webp") 73% center / cover; }
 .sample .line { width: 100%; }
 .contrast .line { background: black; }
 .sample h2 { font-size: 1.12rem; margin: 1.1rem 0 .6rem; color: var(--milk); font-weight: 600; }

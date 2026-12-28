@@ -27,9 +27,9 @@ Annotate each thumbnail with the intent, focal point, first input and what the p
 
 ## Reading the composition in our example
 
-![Dark masonry on the left and a bronze bell in a luminous opening on the right](demo/belfry.png)
+![Dark masonry on the left and a bronze bell in a luminous opening on the right](demo/belfry.webp)
 
-In the [original illustration](demo/belfry.png), a dark wall leaves room for the controls. Light in the opening outlines the bell. The small lantern echoes the warm rim of the metal. These are observations about the image. A trial will tell you where people look first.
+In the [illustration](demo/belfry.webp), a dark wall leaves room for the controls. Light in the opening outlines the bell. The small lantern echoes the warm rim of the metal. These are observations about the image. A trial will tell you where people look first.
 
 - Capture the finished frame with the interface at the target aspect ratio. Outline the title, group of commands, active row and main object. Reduce the image to a few values. Squint and see which shape disappears.
 - Compare the cool background, warm accent, saturation and area each occupies. Make a grayscale version. Can you tell a selection, an unavailable action and an error apart? A highlight away from the text can attract attention even when the type has plenty of contrast.

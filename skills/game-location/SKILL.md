@@ -1,6 +1,6 @@
 ---
 name: game-location
-description: Design and check 3D game locations in Blender. Use for a player route, a scale blockout, fit and clearance checks, boundaries between zones, coordinated work on a shared scene or geometry checks after FBX transfer.
+description: Design and check 3D game locations in Blender. Use for a player route, a scale blockout, fit and clearance checks, boundaries between zones, coordinated work on a shared scene or geometry checks after FBX transfer. Not for standalone interface, music or sound design.
 license: MIT
 ---
 
@@ -12,4 +12,4 @@ license: MIT
 4. For shared work, follow the [team workflow](references/Game3D/team.md). Assign each interface one owner, separate write access and agree on a shared margin. Check the assembled result. The register checks the plan. Keep the agreed team size and obtain authorization before starting other agents.
 5. For an opening, use the [Blender lab](references/Game3D/lab.md). Record units, axis directions, version and criterion first. Keep predictions separate from measurements after saving and reopening. Static clearance alone cannot establish controller, camera or physics behavior.
 
-Tell the creator what changed for the player, where to find it, what you checked and what is still open. Give a short answer to a small question.
+Return the editable scene or a scoped review, with measured evidence and open checks. Tell the creator what changed for the player and where to find it. Give a short answer to a small question.

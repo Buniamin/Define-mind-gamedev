@@ -1,6 +1,6 @@
 ---
 name: game-sound
-description: Direct and edit human voice acting, record or source game sound effects and Foley, assemble WAV takes and test dialogue, ambience and cues in a scene. Use for recording setup, actor briefs, library research, audio editing or sound delivery.
+description: Direct and edit human voice acting, record or source game sound effects and Foley, assemble WAV takes and test dialogue, ambience and cues in a scene. Use for recording setup, actor briefs, library research, audio editing or sound delivery. Not for composing an original score.
 license: MIT
 ---
 
@@ -12,4 +12,4 @@ license: MIT
 4. Work on copies using [dialogue editing](references/GameSound/edit.md). Keep the clean edit, processing and room acoustics separately adjustable. For approved WAV regions use the [local assembly example](references/GameSound/preview.md). Check the boundaries by ear. With missing takes, reserve time and leave a text cue.
 5. Use the [scene lab](references/GameSound/lab.md) to check meaning, timing, distance, masking, repeated triggers and captions. Report actual listening separately from numerical checks. Record the approved version and recovery path in the [delivery sheet](references/GameSound/forms/delivery.md).
 
-Give the creator a short choice they can hear and explain the effect on the player. State any missing source, permission or listening test.
+Return the recording plan or edited takes and delivery record, as applicable. Give the creator a choice they can hear, the effect on the player and any missing source, permission or listening test.
