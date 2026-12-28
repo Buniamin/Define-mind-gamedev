@@ -6,7 +6,9 @@ Catch an incorrect axis, a missing post, two authors spending the same clearance
 
 The [drawing and specification](example/issue.md) set out the design intent. The teal West post and orange East post have different IDs. The floor extends 3 m ahead and 2 m behind the origin. That asymmetry exposes a reversal that a symmetric frame alone would hide.
 
-![The test scene in Blender](visual/gate.png)
+![Illustrative preview of the test scene in Blender](visual/gate.webp)
+
+This compressed render is an overview, not a dimensional measurement. The drawing and numeric reports establish the criteria and results.
 
 ```sh
 python3 tools/check.py example/gate.json example/observed.json

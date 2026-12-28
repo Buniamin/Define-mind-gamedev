@@ -1,0 +1,12 @@
+# Build and documentation files use deterministic LF line endings on all hosts.
+* text=auto eol=lf
+
+# Preserve image, geometry and other binary bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.fbx binary
+*.blend binary
+*.wav binary
+*.zip binary

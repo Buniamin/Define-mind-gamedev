@@ -4,7 +4,9 @@ const fs=require("node:fs");
 const path=require("node:path");
 const assert=require("node:assert/strict");
 const C=require("./demo/catalog.js");
-const source=name=>fs.readFileSync(path.join(__dirname,"demo",name),"utf8");
+// Normalize text on input so both LF and CRLF checkouts produce identical HTML.
+const readText=file=>fs.readFileSync(file,"utf8").replace(/\r\n/g,"\n");
+const source=name=>readText(path.join(__dirname,"demo",name));
 const code=value=>"\x60"+value+"\x60";
 function choices(id){
   const d=C.config[id],v=d.choices;
@@ -47,9 +49,9 @@ function catalog(){
   return lines.join("\n");
 }
 function standalone(){
-  const picture=fs.readFileSync(path.join(__dirname,"demo","belfry.png")).toString("base64");
-  const css=':root{--plate:url("data:image/png;base64,'+picture+'")}\n'+
-    source("style.css").replaceAll('url("belfry.png")',"var(--plate)");
+  const picture=fs.readFileSync(path.join(__dirname,"demo","belfry.webp")).toString("base64");
+  const css=':root{--plate:url("data:image/webp;base64,'+picture+'")}\n'+
+    source("style.css").replaceAll('url("belfry.webp")',"var(--plate)");
   const scripts=[];
   let html=source("index.html").replace(/ *<script defer src="([a-z]+\.js)"><\/script>\n/g,(_,file)=>{
     scripts.push(source(file));return "";
@@ -60,8 +62,8 @@ function standalone(){
     "img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'");
   html=html.replace('<link rel="stylesheet" href="style.css">',()=>"<style>\n"+css+"\n</style>")
     .replace("</body>",()=>"<script>\n"+scripts.join("\n;\n")+"\n</script>\n</body>");
-  assert(!html.includes("belfry.png")&&!html.includes("<script defer"));
-  assert.equal(html.split("data:image/png;base64,").length,2);
+  assert(!html.includes("belfry.webp")&&!html.includes("<script defer"));
+  assert.equal(html.split("data:image/webp;base64,").length,2);
   return html;
 }
 module.exports={catalog,standalone};
@@ -69,7 +71,7 @@ if(require.main===module){
   const args=process.argv.slice(2);
   const doc=path.join(__dirname,"catalog.md");
   const single=path.join(__dirname,"dist","Tower-of-Silence.html");
-  const check=(pathName,data)=>assert(fs.readFileSync(pathName,"utf8")===data,pathName+" needs to be rebuilt");
+  const check=(pathName,data)=>assert(readText(pathName)===data,pathName+" needs to be rebuilt");
   if(args.length===1&&args[0]==="--write"){
     fs.mkdirSync(path.dirname(single),{recursive:true});
     fs.writeFileSync(doc,catalog());

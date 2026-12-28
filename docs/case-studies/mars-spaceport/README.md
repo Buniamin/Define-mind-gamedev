@@ -1,10 +1,10 @@
 # Case study: a Mars spaceport and its underground tunnels
 
-[Back to Define-mind-gamedev](../../../README.md) · [Game3D workflow](../../../skills/game-location/references/Game3D/README.md) · [Original post](https://x.com/Buniamin117/status/2137455274860638530?R5=MVmc8k13Eeswozaa1aU&s=20)
+[Back to Define-mind-gamedev](../../../README.md) · [Game3D workflow](../../../skills/game-location/references/Game3D/README.md) · [Original post](https://x.com/Buniamin117/status/2137455274860638530)
 
 **An engineering-driven experiment in AI-assisted game development.** What happens underground when a spacecraft lands on the surface of a fictional Mars settlement?
 
-![A spacecraft on an early Blender blockout of the spaceport pad, with its service tower and access road](images/spaceport-pad.png)
+![A spacecraft on an early Blender blockout of the spaceport pad, with its service tower and access road](images/spaceport-pad.webp)
 
 The Nox Alpina game location contains a surface spaceport and a network of deep tunnels, caverns and industrial spaces. The design question was not just how the landing pad should look, but whether the placement of that pad, its load transfer and the underground structures should be investigated together. The experiment predates the public Game3D kit; the selected project drawings illustrate the practices that informed it. This is an exploration for a fictional world, not a real landing-site assessment.
 

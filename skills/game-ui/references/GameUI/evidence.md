@@ -15,8 +15,9 @@ node build.cjs --check
 ```
 
 - The [test suite](checks.cjs) passed **50 of 50** checks on data, model decisions and markup. One test uses a fixed random seed to replay 120 sequences of 210 actions. It reaches all 21 screens. It checks for unique IDs, a valid focus target, valid data and preservation of progress during practice. It samples possible states.
+- Two additional tests exercise the command-line builder in temporary CRLF copies of all source text files. The same bytes must be generated as in an LF checkout, and a changed catalog or standalone page must still fail validation.
 - The [contrast check](contrast.cjs) evaluates nine pairs in the standard theme. Approximate ratios to 1 are 15.88 for dialogue, 9.98 for the speaker name, 9.85 for sound captions, 11.64 for Apply, 13.74 for the action key, 13.96 each for messages and warnings, 14.13 for the clock label and 9.76 for the clock digits. The script reads selected CSS properties. It places white behind dark translucent panels that carry light text. The [direction guide](direction.md) describes the method and its limits.
-- The [builder](build.cjs) checks the generated catalog against the file on disk. If `dist/Tower-of-Silence.html` exists under GameUI, it checks that standalone page too. Run `node build.cjs --write` in a writable copy to update both generated files. Keep the `demo` folder and its original illustration together. The archive contains the editable source version. The standalone page opens on its own.
+- The [builder](build.cjs) checks the generated catalog against the file on disk. If `dist/Tower-of-Silence.html` exists under GameUI, it checks that standalone page too. Run `node build.cjs --write` in a writable copy to update both generated files. Keep the `demo` folder and its illustration together. The archive contains the editable source version. The standalone page opens on its own.
 
 ## Browser observations
 
@@ -47,7 +48,7 @@ The browser runs the actions, screen transitions, draft settings, separate clock
 
 The documents reference 36 distinct external links. The [research guide](research.md), [introduction](intro.md) and [saves guide](saves.md) distinguish reference material from project decisions. The art experiment uses an original story. Code draws the lighthouse and movement grid.
 
-The [hall illustration](demo/belfry.png) measures 1672 × 941 pixels and was created with the built-in ImageGen tool. Code supplies the labels, indicators and button responses independently of the background. The illustration is a concept for this sandbox. It has no measured geometry or render from a game level.
+The [hall illustration](demo/belfry.webp) measures 1672 × 941 pixels and was created with the built-in ImageGen tool. It is stored as WebP at the original resolution to reduce the download size. Code supplies the labels, indicators and button responses independently of the background. The illustration is a concept for this sandbox. It has no measured geometry or render from a game level.
 
 <details>
 <summary>Original illustration prompt</summary>

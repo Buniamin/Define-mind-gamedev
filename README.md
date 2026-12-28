@@ -1,8 +1,8 @@
 # Define-mind-gamedev
 
-**Version 0.1 · English edition · [MIT](LICENSE)**
+**English edition · [MIT](LICENSE) · stable release v0.1**
 
-[Try the offline demo](https://github.com/Buniamin/Define-mind-gamedev/releases/download/v0.1/Tower-of-Silence.html) · [Download version 0.1](https://github.com/Buniamin/Define-mind-gamedev/releases/tag/v0.1) · [Share feedback](https://github.com/Buniamin/Define-mind-gamedev/issues/new?template=feedback.yml)
+[Play Tower of Silence in your browser](https://buniamin.github.io/Define-mind-gamedev/) · [Offline HTML (v0.1)](https://github.com/Buniamin/Define-mind-gamedev/releases/download/v0.1/Tower-of-Silence.html) · [Download version 0.1](https://github.com/Buniamin/Define-mind-gamedev/releases/tag/v0.1) · [Share feedback](https://github.com/Buniamin/Define-mind-gamedev/issues/new?template=feedback.yml)
 
 Four independent skills help a game creator and a coding agent work through a player’s experience. Start with a moment you can describe. Try one meaningful change in a small scene, keep the parts that work and check the result after putting the pieces together.
 
@@ -17,17 +17,21 @@ That request gives the team a route to build, a sound to protect, a musical deci
 | [game-sound](skills/game-sound/SKILL.md) | [GameSound · draft 0.1](skills/game-sound/references/GameSound/README.md) | “Help me record the Keeper myself. Keep the original and show me how to compare two takes.” |
 | [game-ui](skills/game-ui/SKILL.md) | [GameUI · draft 0.2](skills/game-ui/references/GameUI/README.md) | “Let me change the interact key before play, try it, then come back tomorrow with that key still working.” |
 
-The package version is 0.1. Each handbook keeps its own revision. All four handbooks, examples and supplied tools are included in this edition.
+The published release is v0.1. The main branch contains ongoing improvements. Each handbook keeps its own revision. All four skills are independently installable.
 
-## Case study: Mars spaceport
+## Try a scene without installing anything
 
-![Early blockout of the spacecraft landing pad in Nox Alpina](docs/case-studies/mars-spaceport/images/spaceport-pad.png)
+![Tower of Silence on first launch, with Start game, Saves and Settings beside the bell](docs/tower-of-silence.jpg)
 
-Can a spacecraft landing on the surface disturb the underground tunnels of a fictional Mars base? This project experiment moves from Blender geometry to source scenarios, wave-propagation checks and a deliberately rejected numerical model. [Read the illustrated case study](docs/case-studies/mars-spaceport/README.md).
+[Play in your browser](https://buniamin.github.io/Define-mind-gamedev/) or [download the stable Tower of Silence release as one HTML file](https://github.com/Buniamin/Define-mind-gamedev/releases/download/v0.1/Tower-of-Silence.html) and open it in a browser. If you already unpacked or cloned the repository, open the [demo entry point](skills/game-ui/references/GameUI/demo/index.html) from disk.
+
+Choose **Settings → Controls → Interact**, press F and select **Swap**. Choose **Test layout**. Press W twice, D twice and F once. Go back, apply your changes and use the same key in the lesson. Try [the next task](skills/game-ui/references/GameUI/lab.md) or read [what was tested](skills/game-ui/references/GameUI/evidence.md).
+
+The demo works offline. Its menus and default captions are in English. Russian is a second subtitle option. Saves use a separate English-edition browser storage key when available. The demo is silent. Display modes, cloud replies and the on-screen gamepad are simulations.
 
 ## Install with npx
 
-Open a terminal **in your game folder**. You’ll need Node.js with npm and npx. To choose which skills to add, run the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
+Open a terminal **in your game folder**. You’ll need Node.js 22.20 or newer with npm and npx (see the [current CLI requirements](https://github.com/vercel-labs/skills#quick-start)). To choose which skills to add, run the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
 
 ```sh
 npx skills add Buniamin/Define-mind-gamedev
@@ -46,7 +50,16 @@ For all four skills at once, use the following command instead of the single-ski
 npx skills add Buniamin/Define-mind-gamedev --skill '*' -a codex --copy
 ```
 
-The CLI can prompt before installing or replacing files. With these Codex options it copies the selection under `.agents/skills/` and records the source in `skills-lock.json`. Open that game folder in Codex. Try one request from the table. The agent can start with a short `SKILL.md` and open individual guides as needed.
+The CLI can prompt before installing or replacing files. With these Codex options it copies the selection under `.agents/skills/` and records the source in `skills-lock.json`. Open that game folder in your agent. Try one request from the table. The agent can start with a short `SKILL.md` and open individual guides as needed.
+
+For Claude Code or Cursor, swap the agent ID (`-a claude-code` or `-a cursor`). For example:
+
+```sh
+npx skills add Buniamin/Define-mind-gamedev --skill game-location -a claude-code --copy
+npx skills add Buniamin/Define-mind-gamedev --skill game-location -a cursor --copy
+```
+
+Use the commands for the agents you actually run; use the [agent support list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for their installation paths. The instructions and reference material are portable; specific Blender/Unity tools and agent permissions may differ. These commands work in Bash, zsh and PowerShell.
 
 ### Install from a local copy
 
@@ -56,16 +69,6 @@ Unpack [the version 0.1 ZIP](https://github.com/Buniamin/Define-mind-gamedev/rel
 npx skills add ../Define-mind-gamedev --list
 npx skills add ../Define-mind-gamedev --skill game-location -a codex --copy
 ```
-
-## Try a scene without installing anything
-
-![Tower of Silence on first launch, with Start game, Saves and Settings beside the bell](docs/tower-of-silence.jpg)
-
-[Download Tower of Silence as one HTML file](https://github.com/Buniamin/Define-mind-gamedev/releases/download/v0.1/Tower-of-Silence.html) and open it in a browser. If you already unpacked or cloned the repository, open the [demo entry point](skills/game-ui/references/GameUI/demo/index.html) from disk.
-
-Choose **Settings → Controls → Interact**, press F and select **Swap**. Choose **Test layout**. Press W twice, D twice and F once. Go back, apply your changes and use the same key in the lesson. Try [the next task](skills/game-ui/references/GameUI/lab.md) or read [what was tested](skills/game-ui/references/GameUI/evidence.md).
-
-The demo works offline. Its menus and default captions are in English. Russian is a second subtitle option. Saves use a separate English-edition browser storage key when available. The demo is silent. Display modes, cloud replies and the on-screen gamepad are simulations.
 
 ## Tell me how it went
 
@@ -82,8 +85,15 @@ If you’re reporting a problem, the skill name, agent and tool version help. Pl
 For a fresh location workspace, run these commands from the parent folder **before** installing any skills into the new game. Choose a directory that does not exist yet.
 
 ```sh
-GUIDE="Define-mind-gamedev/skills/game-location/references/Game3D"
-python3 -B "$GUIDE/tools/init.py" "$PWD/FirstGame" HALL-01 EXIT-01
+python3 -B "Define-mind-gamedev/skills/game-location/references/Game3D/tools/init.py" FirstGame HALL-01 EXIT-01
+cd FirstGame
+npx skills add ../Define-mind-gamedev --skill game-location -a codex --copy
+```
+
+On Windows PowerShell, use `py -3` in place of `python3` if that is your installed Python launcher:
+
+```powershell
+py -3 -B "Define-mind-gamedev/skills/game-location/references/Game3D/tools/init.py" FirstGame HALL-01 EXIT-01
 cd FirstGame
 npx skills add ../Define-mind-gamedev --skill game-location -a codex --copy
 ```
@@ -98,7 +108,7 @@ Use one shared revision and give each file a single editor. Give the boundary be
 
 ## Check a working copy
 
-Run a row’s commands from the linked module directory. Keep outputs in a working copy outside the installed skill.
+Run a row’s commands from the linked module directory. Keep outputs in a working copy outside the installed skill. [Continuous integration](https://github.com/Buniamin/Define-mind-gamedev/actions) runs automated checks on Linux, Windows and macOS.
 
 | Module | Check | What it covers |
 |---|---|---|
@@ -106,6 +116,16 @@ Run a row’s commands from the linked module directory. Keep outputs in a worki
 | [GameMusic](skills/game-music/references/GameMusic/lab.md) | Follow the listening trials with your own material. | Score and in-game mix. The package contains no music recordings. |
 | [GameSound](skills/game-sound/references/GameSound/preview.md) | `python3 -B tools/test_assemble.py` | WAV assembly with temporary test data. Human performances require a separate listening session. |
 | [GameUI](skills/game-ui/references/GameUI/evidence.md) | `node --test checks.cjs`, `node contrast.cjs` and `node build.cjs --check` | Screen transitions, selected contrast pairs and derived files. `node build.cjs --write` regenerates the catalog and `dist/Tower-of-Silence.html`. |
+
+## Case study: Mars spaceport
+
+![Early blockout of the spacecraft landing pad in Nox Alpina](docs/case-studies/mars-spaceport/images/spaceport-pad.webp)
+
+Can a spacecraft landing on the surface disturb the underground tunnels of a fictional Mars base? This project experiment moves from Blender geometry to source scenarios, wave-propagation checks and a deliberately rejected numerical model. [Read the illustrated case study](docs/case-studies/mars-spaceport/README.md).
+
+## Evaluate agent performance
+
+The automated checks exercise the supplied tools; they do not establish that a coding agent makes better decisions. The [spatial benchmark](benchmarks/README.md) supplies small controlled tasks and a scoring method for paired trials with and without the location skill. Keep the answer key outside the agent’s workspace. No comparative performance result is claimed yet.
 
 ## License
 

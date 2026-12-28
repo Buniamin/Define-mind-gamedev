@@ -50,6 +50,8 @@ This compares artistic choices and staged transitions. Actual latency, spatial b
 
 ## Short test record
 
+For interactive work, record actual state rules and test findings in the [cue sheet](templates/cue-sheet.md).
+
 | Item | Example before listening |
 |---|---|
 | Scene and version | Hall, trial B, revision 1 |

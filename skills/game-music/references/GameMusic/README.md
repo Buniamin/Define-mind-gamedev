@@ -17,7 +17,7 @@ Help the creator decide **what the player should hear, how they should feel and 
 | 7. Scene test | [Try the music with the environment and player actions](lab.md) | Findings on impact, audibility and transitions |
 | 8. Delivery | Verify rights, versions, files and ability to export again | Approved version and where it applies |
 
-Open only the stage the task needs. One session and a note can cover a short intro. For revisions, return to the earliest decision responsible for the problem.
+Open only the stage the task needs. One session and a note can cover a short intro. For revisions, return to the earliest decision responsible for the problem. Copy optional project records as needed: [music brief](templates/brief.md), [interactive cue sheet](templates/cue-sheet.md), and [mix and stem delivery record](templates/mix-stems.md).
 
 ## What to ask the creator
 

@@ -1,0 +1,100 @@
+{
+  "case_id": "B01",
+  "scenario": "Transfer bay, plan and elevation consolidated into a metre-coordinate model. The trolley translates from x=0 to x=6 without rotation. All volumes are closed axis-aligned bounding boxes.",
+  "units": "m",
+  "objects": {
+    "trolley": {
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        2,
+        1,
+        1
+      ]
+    },
+    "cabinet": {
+      "min": [
+        3,
+        0.5,
+        0
+      ],
+      "max": [
+        4,
+        1.5,
+        1
+      ]
+    },
+    "console": {
+      "min": [
+        10,
+        0,
+        0
+      ],
+      "max": [
+        11,
+        1,
+        1
+      ]
+    },
+    "wall": {
+      "min": [
+        11.2,
+        0,
+        0
+      ],
+      "max": [
+        12.2,
+        1,
+        2
+      ]
+    },
+    "guard": {
+      "min": [
+        0,
+        -1,
+        0
+      ],
+      "max": [
+        8,
+        -0.25,
+        1
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "G1",
+      "kind": "swept_clearance",
+      "moving": "trolley",
+      "stationary": "cabinet",
+      "translation": [
+        6,
+        0,
+        0
+      ],
+      "minimum_gap": 0.2
+    },
+    {
+      "id": "G2",
+      "kind": "static_clearance",
+      "a": "console",
+      "b": "wall",
+      "minimum_gap": 0.3
+    },
+    {
+      "id": "G3",
+      "kind": "swept_clearance",
+      "moving": "trolley",
+      "stationary": "guard",
+      "translation": [
+        6,
+        0,
+        0
+      ],
+      "minimum_gap": 0.2
+    }
+  ]
+}

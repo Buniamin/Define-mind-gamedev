@@ -8,12 +8,13 @@ Start with an idea, a target platform and the player's constraints. Work toward 
 
 ## Start a new game
 
-Use Python 3.9 or later. From the folder where you want to create FirstGame, set GUIDE to the path of this Game3D directory. The example assumes you have a checkout of Define-mind-gamedev alongside the new project. Choose a fresh destination and your own zone IDs.
+Use Python 3.9 or later. Run Python from the folder where you want to create FirstGame. The example assumes you have a checkout of Define-mind-gamedev alongside the new project; substitute the actual path to this Game3D directory for other installations. Choose a fresh destination and your own zone IDs.
 
 ```sh
-GUIDE="Define-mind-gamedev/skills/game-location/references/Game3D"
-python3 -B "$GUIDE/tools/init.py" "$PWD/FirstGame" HALL-01 EXIT-01
+python3 -B "Define-mind-gamedev/skills/game-location/references/Game3D/tools/init.py" "FirstGame" HALL-01 EXIT-01
 ```
+
+Use the same arguments in Windows PowerShell with `py -3` (or `python` if that runs Python 3.9+).
 
 The [script](tools/init.py) creates a brief, a location record, an acceptance checklist, zone folders and a working copy of the handbook in FirstGame/Guide. It refuses to replace an existing directory. Examples stay in Guide. Create your scene and engine project separately. If you install a skill locally, install it in the folder you will open in the agent. For an existing game, take only the forms you need.
 

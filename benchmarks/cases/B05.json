@@ -1,0 +1,120 @@
+{
+  "case_id": "B05",
+  "scenario": "Maintenance bridge assembly; coordinates are expressed in each module local frame. Frames share parallel axes, so world coordinates are local plus origin. A brace is supported by its two connected terminals, not by screen appearance. Exactly one owner per interface.",
+  "units": "m",
+  "modules": {
+    "deck": {
+      "origin": [
+        10,
+        0,
+        3
+      ],
+      "ports": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    "pier": {
+      "origin": [
+        10,
+        0,
+        0
+      ],
+      "ports": {
+        "head": [
+          0,
+          0,
+          3
+        ],
+        "anchor": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "brace": {
+      "origin": [
+        10,
+        0,
+        0
+      ],
+      "ports": {
+        "foot": [
+          0,
+          0,
+          0
+        ],
+        "head": [
+          4,
+          0.025,
+          3
+        ]
+      }
+    }
+  },
+  "interfaces": {
+    "deck_pier": {
+      "terminals": [
+        "deck.left",
+        "pier.head"
+      ],
+      "owners": [
+        "structure"
+      ]
+    },
+    "brace_foot": {
+      "terminals": [
+        "brace.foot",
+        "pier.anchor"
+      ],
+      "owners": [
+        "structure"
+      ]
+    },
+    "brace_head": {
+      "terminals": [
+        "brace.head",
+        "deck.right"
+      ],
+      "owners": [
+        "structure",
+        "assembly"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "R1",
+      "kind": "port_distance",
+      "interface": "deck_pier",
+      "maximum_distance": 0.01
+    },
+    {
+      "id": "R2",
+      "kind": "port_distance",
+      "interface": "brace_foot",
+      "maximum_distance": 0.01
+    },
+    {
+      "id": "R3",
+      "kind": "port_distance",
+      "interface": "brace_head",
+      "maximum_distance": 0.01
+    },
+    {
+      "id": "R4",
+      "kind": "owner_count",
+      "interface": "brace_head",
+      "required_count": 1
+    }
+  ]
+}

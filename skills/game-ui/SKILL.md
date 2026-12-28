@@ -1,6 +1,6 @@
 ---
 name: game-ui
-description: Design and test game menus, first launch, tutorials, pause and resume, settings, input remapping, saves, recovery and accessible navigation. Use for player journeys, missing interface states or a reversible trial in the Tower of Silence browser sandbox.
+description: Design and test game menus, first launch, tutorials, pause and resume, settings, input remapping, saves, recovery and accessible navigation. Use for player journeys, missing interface states or a reversible trial in the Tower of Silence browser sandbox. Not for gameplay logic with no interface or player-state question.
 license: MIT
 ---
 
@@ -12,4 +12,4 @@ license: MIT
 4. Before editing, check the baseline. Keep installed resources intact and use a working copy for changes. Follow the [handoff sheet](references/GameUI/handoff.md) for shared work. Give each source one editor. Generate the catalog and standalone page from their sources.
 5. Repeat the route on the assembled build where possible. Check a narrow window, larger text and a second input method when relevant. Use the [test record](references/GameUI/evidence.md) to distinguish browser behavior from device, engine and player checks.
 
-Report the choice, the player-visible result, what stayed intact and what remains untested. Mark any mismatch between promised and actual pause or save behavior before extending the change to other scenes.
+Return the proposed player journey or edited interface and its test record. Report the choice, what stayed intact and what remains untested. Mark any mismatch between promised and actual pause or save behavior before extending the change to other scenes.
