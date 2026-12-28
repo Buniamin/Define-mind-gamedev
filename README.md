@@ -19,6 +19,12 @@ That request gives the team a route to build, a sound to protect, a musical deci
 
 The package version is 0.1. Each handbook keeps its own revision. All four handbooks, examples and supplied tools are included in this edition.
 
+## Case study: Mars spaceport
+
+![Early blockout of the spacecraft landing pad in Nox Alpina](docs/case-studies/mars-spaceport/images/spaceport-pad.png)
+
+Can a spacecraft landing on the surface disturb the underground tunnels of a fictional Mars base? This project experiment moves from Blender geometry to source scenarios, wave-propagation checks and a deliberately rejected numerical model. [Read the illustrated case study](docs/case-studies/mars-spaceport/README.md).
+
 ## Install with npx
 
 Open a terminal **in your game folder**. You’ll need Node.js with npm and npx. To choose which skills to add, run the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md).
